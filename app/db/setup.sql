@@ -18,9 +18,24 @@ DROP TABLE IF EXISTS timesheets;
 -- Create employees table
 CREATE TABLE employees (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name TEXT NULL
-    -- Rest of the fields
+    full_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    phone TEXT,
+    date_of_birth TEXT,
+    address TEXT,
+    job_title TEXT,
+    department TEXT,
+    salary INTEGER,
+    photo TEXT,
+    document TEXT,
+    employment_type TEXT,
+    start_date TEXT,
+    end_date TEXT,
+
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
+
 
 -- Create timesheets table
 CREATE TABLE timesheets (

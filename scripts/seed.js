@@ -18,15 +18,49 @@ const db = new sqlite3.Database(sqlitePath);
 
 const employees = [
   {
-    full_name: 'John Doe'
+    id: 1,
+    full_name: "John Doe",
+    email: "john.doe@gmail.com",
+    phone: "+23768745678",
+    date_of_birth: "1990-05-14",
+    job_title: "Software Engineer",
+    department: "Engineering",
+    salary: 85000,
+    Photo: "",
+    document: "",
+    start_date: "2021-03-01",
+    end_date: null,
   },
   {
-    full_name: 'Jane Smith'
+    id: 2,
+    full_name: "Jane Smith",
+    email: "jane.smith@gmail.com",
+    phone: "+5678988009",
+    date_of_birth: "1988-11-02",
+    job_title: "HR Manager",
+    department: "Human Resources",
+    salary: 90000,
+    Photo: "",
+    document: "",
+    start_date: "2019-07-15",
+    end_date: null,
   },
   {
-    full_name: 'Alice Johnson'
+    id: 3,
+    full_name: "Alice Johnson",
+    email: "alice.johnson@gmail.com",
+    phone: "+367684794894",
+    date_of_birth: "1995-01-20",
+    job_title: "Marketing Specialist",
+    department: "Marketing",
+    salary: 65000,
+    Photo: "",
+    document: "",
+    start_date: "2023-01-10",
+    end_date: "2024-12-31",
   },
 ];
+
 
 const timesheets = [
   {
