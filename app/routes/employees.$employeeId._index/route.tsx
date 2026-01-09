@@ -1,7 +1,7 @@
 import { Link, useLoaderData } from "react-router";
 import { getDB } from "~/db/getDB";
 
-// Loader function to fetch a single employee
+
 export async function loader({ params }: { params: { employeeId: string } }) {
   const db = await getDB();
   console.log("::::::::::::::", params.employeeId)
@@ -44,11 +44,9 @@ export default function EmployeePage() {
         <li><strong>Email:</strong> {employee.email}</li>
         <li><strong>Phone:</strong> {employee.phone || "—"}</li>
         <li><strong>Date of Birth:</strong> {employee.date_of_birth || "—"}</li>
-        <li><strong>Address:</strong> {employee.address || "—"}</li>
         <li><strong>Job Title:</strong> {employee.job_title}</li>
         <li><strong>Department:</strong> {employee.department}</li>
         <li><strong>Salary:</strong> ${employee.salary}</li>
-        <li><strong>Employment Type:</strong> {employee.employment_type}</li>
         <li><strong>Start Date:</strong> {employee.start_date}</li>
         <li><strong>End Date:</strong> {employee.end_date || "—"}</li>
         <li><strong>Status:</strong> {employee.status}</li>

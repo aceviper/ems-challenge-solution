@@ -50,16 +50,20 @@ export default function TimesheetPage() {
         <li>
           <strong>Employee:</strong> {employee.full_name}
         </li>
-        <li>
-          <a href="/timesheets">Timesheets</a>
-        </li>
-        <li>
-          <a href="/timesheets/new">New Timesheet</a>
-        </li>
-        <li>
-          <a href="/employees/">Employees</a>
-        </li>
       </ul>
+      <div>
+        <ul>
+          <li>
+            <a href="/timesheets">Timesheets</a>
+          </li>
+          <li>
+            <a href="/timesheets/new">New Timesheet</a>
+          </li>
+          <li>
+            <a href="/employees/">Employees</a>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }

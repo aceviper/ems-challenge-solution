@@ -5,6 +5,7 @@ import { getDB } from "~/db/getDB";
 export async function loader() {
   const db = await getDB();
   const employees = await db.all("SELECT * FROM employees");
+  console.log(":::::::::::::", employees)
   return { employees };
 }
 
@@ -28,7 +29,6 @@ export default function EmployeesListPage() {
   return (
     <div>
       <h1>Employees</h1>
-
 
       <input
         type="text"

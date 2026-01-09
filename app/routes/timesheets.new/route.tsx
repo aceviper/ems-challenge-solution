@@ -14,12 +14,13 @@ export const action: ActionFunction = async ({ request }) => {
   const formData = await request.formData();
   const employee_id = formData.get("employeeId"); 
   const start_time = formData.get("start_time");
+  const summary = formData.get("summary");
   const end_time = formData.get("end_time");
 
   const db = await getDB();
   await db.run(
-    "INSERT INTO timesheets (employee_id, start_time, end_time) VALUES (?, ?, ?)",
-    [employee_id, start_time, end_time]
+    "INSERT INTO timesheets (employee_id, start_time, end_time, summary) VALUES (?, ?, ?, ?)",
+    [employee_id, start_time, end_time, summary]
   );
 
   return redirect("/timesheets");
