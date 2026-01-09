@@ -3,30 +3,50 @@ import { Link, useLoaderData } from "react-router";
 import { getDB } from "~/db/getDB";
 import CalendarApp from "component/calendarView";
 
-export async function loader() {
+export async function loader({ request }: { request: Request }) {
   const db = await getDB();
 
-  const timesheetsAndEmployees = await db.all(`
+  const url = new URL(request.url);
+  const page = Number(url.searchParams.get("page") || 1);
+  const offset = (page - 1) * 10;
+
+  const timesheets = await db.all(
+    `
     SELECT 
       timesheets.*,
-      employees.full_name,
-      employees.id AS employee_id
+      employees.full_name
     FROM timesheets
     JOIN employees ON timesheets.employee_id = employees.id
-  `);
+    ORDER BY timesheets.start_time DESC
+    LIMIT ? OFFSET ?
+    `,
+    [10, offset]
+  );
 
-  return { timesheetsAndEmployees };
+  const totalRow = await db.get(
+    `SELECT COUNT(*) as count FROM timesheets`
+  );
+
+  return {
+    timesheets,
+    page,
+    totalPages: Math.ceil(totalRow.count / 10),
+  };
 }
 
+
 export default function TimesheetsPage() {
-  const { timesheetsAndEmployees } = useLoaderData() as {
-    timesheetsAndEmployees: any[];
-  };
+ const { timesheets, page, totalPages } = useLoaderData<{
+  timesheets: any[];
+  page: number;
+  totalPages: number;
+}>();
+
 
   const [search, setSearch] = useState("");
   const [view, setView] = useState<"table" | "calendar">("table");
 
-  const filtered = timesheetsAndEmployees.filter((t) =>
+  const filtered = timesheets.filter((t) =>
     t.full_name.toLowerCase().includes(search.toLowerCase())
   );
 

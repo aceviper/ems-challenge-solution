@@ -1,5 +1,6 @@
 import { Form, redirect, type ActionFunction } from "react-router";
 import { getDB } from "~/db/getDB";
+import { calculateAge, validateCompliance } from "utils/compliance";
 
 export const action: ActionFunction = async ({ request }) => {
   const formData = await request.formData();
@@ -12,13 +13,17 @@ export const action: ActionFunction = async ({ request }) => {
   const date_of_birth = formData.get("date_of_birth") as string;
 
   const salaryValue = formData.get("salary");
-  const salary = salaryValue ? Number(salaryValue) : null;
+  const salary = Number(salaryValue);
 
   const photoFile = formData.get("photo") as File | null;
   const documentFile = formData.get("document") as File | null;
 
   const photo = photoFile?.name ?? null;
   const document = documentFile?.name ?? null;
+
+  const age = calculateAge(date_of_birth);
+  
+  validateCompliance({age, salary, document})
 
   const db = await getDB();
 
@@ -85,17 +90,12 @@ export default function NewEmployeePage() {
 
         <div>
           <label htmlFor="date_of_birth">Date of Birth</label>
-          <input
-            type="date"
-            name="date_of_birth"
-            id="date_of_birth"
-            required
-          />
+          <input type="date" name="date_of_birth" id="date_of_birth" required />
         </div>
 
         <div>
           <label htmlFor="salary">Salary</label>
-          <input type="number" name="salary" id="salary" />
+          <input type="number" name="salary" id="salary" required />
         </div>
 
         <div>
@@ -119,8 +119,12 @@ export default function NewEmployeePage() {
       <hr />
 
       <ul>
-        <li><a href="/employees">Employees</a></li>
-        <li><a href="/timesheets">Timesheets</a></li>
+        <li>
+          <a href="/employees">Employees</a>
+        </li>
+        <li>
+          <a href="/timesheets">Timesheets</a>
+        </li>
       </ul>
     </div>
   );
